@@ -15,7 +15,7 @@ export const manifest = setupManifest({
     robosats: {
       source: {
         dockerTag:
-          'recksato/robosats-client:v0.8.8-alpha@sha256:22efbf7d7e88b83878d9f57f7335d81c24e657b4add183af812db462ec012f15',
+          'recksato/robosats-client:v0.8.9-alpha@sha256:f6b86eeacdc4349f660a68c88266f7581c603f0e232f129fffbfa00e64756c3e',
       },
       arch: ['x86_64', 'aarch64'],
     },
