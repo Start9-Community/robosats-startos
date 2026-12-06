@@ -139,7 +139,8 @@ The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`.
 4. **The backup restores nothing that matters** — no identity, no funds, no orders.
 5. **No StartOS-side configuration at all** — no actions, no file models.
 6. **Trades are escrowed by the coordinator you choose**, which is a trust decision made in the interface, not here.
-7. **The Gumpellite coordinator (new in v0.8.8) does not work from this client.** It answers only requests addressed to `localhost`, and the client forwards the address you opened it on, so its `/api/info/` and `/api/limits/` return 400 (Django's "Bad Request (400)" page) and it shows no offers. The other coordinators are unaffected. This is on the coordinator's side, not the package's.
+7. **The Gumpellite coordinator (added in v0.8.8) was dropped from the federation in v0.8.9**, so it no longer appears in the coordinator list. Upstream's release notes give no other reason.
+8. **Coordinators can require signed actions from v0.8.9** (upstream's `REQUIRE_SIGNED_ACTIONS`, on by default). The errors, per upstream's v0.8.9 release notes: `1059` is a missing signature, `1060` is clock skew (signatures are timed and bound to the coordinator), and `1048` now strictly means the signature fails to verify. A 1048 when making an order after recovering a garage key on a fresh client was a bug fixed in v0.8.9.
 
 ---
 
