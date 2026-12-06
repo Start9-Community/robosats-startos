@@ -139,8 +139,6 @@ The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`.
 4. **The backup restores nothing that matters** — no identity, no funds, no orders.
 5. **No StartOS-side configuration at all** — no actions, no file models.
 6. **Trades are escrowed by the coordinator you choose**, which is a trust decision made in the interface, not here.
-7. **The Gumpellite coordinator (added in v0.8.8) was dropped from the federation in v0.8.9**, so it no longer appears in the coordinator list. Upstream's release notes give no other reason.
-8. **Coordinators can require signed actions from v0.8.9** (upstream's `REQUIRE_SIGNED_ACTIONS`, on by default). The errors, per upstream's v0.8.9 release notes: `1059` is a missing signature, `1060` is clock skew (signatures are timed and bound to the coordinator), and `1048` now strictly means the signature fails to verify. A 1048 when making an order after recovering a garage key on a fresh client was a bug fixed in v0.8.9.
 
 ---
 
