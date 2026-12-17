@@ -1,3 +1,4 @@
+import { utils } from '@start9labs/start-sdk'
 import { sdk } from './sdk'
 import { i18n } from './i18n'
 import { socksHostId, socksPort } from 'tor-startos/startos/utils'
@@ -10,21 +11,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
    */
   console.info(i18n('Starting RoboSats!'))
 
-  // Tor's SOCKS proxy over the LXC bridge. tor binds SOCKS at <osIp>:9050 and
-  // the 9050 fallback keeps the resolved address constant, so this `.const()` never
-  // restarts RoboSats on tor install/update/uninstall (only a healing restart
-  // if tor's SOCKS ever landed on a different port). Split into IP and port for
-  // the daemon's separate `TOR_PROXY_IP`/`TOR_PROXY_PORT` env.
-  const [torIp, torPort] = (
-    await sdk.host
-      .getBridgeAddress(effects, {
+  // Tor coming and going on the same port must not restart RoboSats.
+  const torPort = await utils.Watchable.combine(
+    effects,
+    [
+      sdk.host.getBridgeAddress(effects, {
         packageId: 'tor',
         hostId: socksHostId,
         internalPort: socksPort,
         fallbackPort: socksPort,
-      })
-      .const()
-  ).split(':')
+      }),
+    ],
+    ([address]) => new URL(`socks5://${address}`).port,
+  ).const()
 
   const subcontainer = sdk.SubContainer.of(
     effects,
@@ -50,7 +49,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     exec: {
       command: sdk.useEntrypoint(),
       env: {
-        TOR_PROXY_IP: torIp,
+        TOR_PROXY_IP: await sdk.getOsIp(effects),
         TOR_PROXY_PORT: torPort,
       },
     },
