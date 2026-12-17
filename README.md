@@ -73,7 +73,7 @@ One, and it is required.
 
 **Tor is not optional here, and that is upstream's design rather than a packaging choice.** RoboSats coordinators are reachable as onion services; without Tor the client has nowhere to connect.
 
-**The SOCKS address is resolved with a fallback**, so it stays constant whether Tor is installed, updated, or removed. That is deliberate: installing or restarting Tor never restarts RoboSats, and it is split into an address and a port because the client takes them as two separate values.
+**The SOCKS address is resolved with a fallback**, so it stays constant whether Tor is installed, updated, or removed. That is deliberate: installing or restarting Tor never restarts RoboSats, and the client gets the server's IP and Tor's SOCKS port as two separate values.
 
 ## Network Access and Interfaces
 
@@ -156,8 +156,8 @@ volumes:
   main: /root # very little state; no keys, no wallet
 file_models: []
 startos_managed_env_vars:
-  - TOR_PROXY_IP # split from the resolved bridge address
-  - TOR_PROXY_PORT
+  - TOR_PROXY_IP # the server's IP
+  - TOR_PROXY_PORT # from Tor's bridge address
 dependencies:
   - tor # required, kind: running, healthChecks: [tor]
 interfaces:
